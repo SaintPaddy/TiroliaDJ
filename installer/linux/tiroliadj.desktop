@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=TiroliaDJ
+Comment=Radio automation for DJs
+Exec=tiroliadj
+Icon=tiroliadj
+Terminal=false
+Categories=AudioVideo;Audio;
