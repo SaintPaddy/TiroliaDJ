@@ -33,6 +33,29 @@ Uninstall via **Settings > Apps**, or run `unins000.exe` in the install folder.
 
 ### Linux (Linux Mint, Ubuntu, Debian)
 
+**APT repository (recommended, new versions arrive as normal updates):**
+
+Add the repository once. After that TiroliaDJ shows up in the Software Manager, and new versions appear in the Update Manager like any other update.
+
+```bash
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://saintpaddy.github.io/TiroliaDJ/tiroliadj.gpg | sudo tee /etc/apt/keyrings/tiroliadj.gpg > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/tiroliadj.gpg] https://saintpaddy.github.io/TiroliaDJ ./" | sudo tee /etc/apt/sources.list.d/tiroliadj.list
+sudo apt update
+sudo apt install tiroliadj
+```
+
+This also installs `libmp3lame0`, which the stream needs. Start TiroliaDJ from the application menu, or run `tiroliadj`.
+
+To update later: `sudo apt update && sudo apt upgrade`, or use the Update Manager.
+
+To remove the program and the repository:
+
+```bash
+sudo apt remove tiroliadj
+sudo rm /etc/apt/sources.list.d/tiroliadj.list /etc/apt/keyrings/tiroliadj.gpg
+```
+
 **Package (recommended):** download `tiroliadj_<version>_amd64.deb` and install it:
 
 ```bash
