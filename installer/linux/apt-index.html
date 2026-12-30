@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiroliaDJ APT repository</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  pre { background: #f2f2f2; padding: .75rem 1rem; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>TiroliaDJ APT repository</h1>
+<p>For Linux Mint, Ubuntu and Debian (64-bit). Add it once, and TiroliaDJ shows up in the Software Manager and in
+the Update Manager, so new versions arrive like any other update.</p>
+
+<h2>Add the repository</h2>
+<pre>sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://saintpaddy.github.io/TiroliaDJ/tiroliadj.gpg | sudo tee /etc/apt/keyrings/tiroliadj.gpg &gt; /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/tiroliadj.gpg] https://saintpaddy.github.io/TiroliaDJ ./" | sudo tee /etc/apt/sources.list.d/tiroliadj.list
+sudo apt update
+sudo apt install tiroliadj</pre>
+
+<h2>Update</h2>
+<pre>sudo apt update &amp;&amp; sudo apt upgrade</pre>
+
+<h2>Remove</h2>
+<pre>sudo apt remove tiroliadj
+sudo rm /etc/apt/sources.list.d/tiroliadj.list /etc/apt/keyrings/tiroliadj.gpg</pre>
+
+<p>Source code and other downloads: <a href="https://github.com/SaintPaddy/TiroliaDJ">github.com/SaintPaddy/TiroliaDJ</a></p>
+</body>
+</html>
